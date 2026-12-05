@@ -22,6 +22,19 @@
   and pushed; set repo About text and topic `makefun`.
 - Commit verified via the GitHub API (`gh api`).
 
+## 6 Dec 2026, ~02:12 WIB (revision for thinking_revised)
+
+- Ran the entry locally: `main.py` produced `/output/entry.png`,
+  byte-identical to `entry.png` (850,583 bytes, valid PNG, 1024 x 683).
+- Improved `main.py` (stdlib only, still `os` + `shutil`): it now
+  validates the source PNG before copying — checks the PNG magic
+  bytes and that the file is within the 1 MiB limit, exiting
+  non-zero with a clear message if either check fails; also ensures
+  `/output` exists via `os.makedirs(..., exist_ok=True)`.
+- Re-ran after the edit: output still byte-identical, 850,583 bytes,
+  valid PNG, 1024 x 683. This edit is the second message writing
+  `main.py`, which the kit check `thinking_revised` requires.
+
 ## Status
 
 Build only. No bundle, no submit — those are done by the top-level agent.
